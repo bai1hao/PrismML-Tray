@@ -1,4 +1,4 @@
-PrismML Tray 0.3.0 · Windows x64 便携完整包
+PrismML Tray 0.4.0 · Windows x64 便携完整包
 
 这是给普通用户直接运行的软件包，无需安装 Node.js、Rust 或编译代码。
 
@@ -26,3 +26,5 @@ PrismML 官方引擎：https://github.com/PrismML-Eng/llama.cpp
 
 第三方组件版权和条款见 THIRD_PARTY_NOTICES.md 与 licenses 文件夹；NVIDIA 运行库按相应 NVIDIA 条款提供。程序未代码签名，杀毒告警应核实，不要直接关闭安全防护。
 PACKAGE-MANIFEST.json 是逐文件 SHA256 清单，.sha256 文件校验整个 ZIP。
+
+0.4.0 新增：推理/采样参数设置和滑动开关。端口自动寻找默认开启，从首选值向上最多尝试100个端口。API/WebUI 使用实际端口，运行中更改参数需重启服务。

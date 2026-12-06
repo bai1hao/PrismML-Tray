@@ -5,7 +5,9 @@ pub struct PickerState(pub AtomicBool);
 mod tests {
     use super::*;
     fn fixture() -> (Arc<Service>, String, String, String) {
-        let s = crate::tests::fixture(&Config::default());
+        let mut c = Config::default();
+        c.auto_port = false;
+        let s = crate::tests::fixture(&c);
         let directory = s.dir.join("models");
         fs::create_dir_all(&directory).unwrap();
         let model = directory.join("model-mtp.gguf");
@@ -30,7 +32,17 @@ mod tests {
     #[ignore = "loads the real MTP model and verifies a live port change"]
     fn real_model_port_change() {
         let mut config = Config::default();
-        config.port = free_port();
+        let busy = (20000..20100)
+            .find_map(|p| TcpListener::bind(("127.0.0.1", p)).ok())
+            .unwrap();
+        config.port = busy.local_addr().unwrap().port();
+        config.auto_port = true;
+        // Exercise real port fallback without competing with the user's live GPU service.
+        let mut parameters = crate::parameters::Parameters::read(&config.args);
+        parameters.gpu_layers = 0;
+        parameters.context = 512;
+        config.args = parameters.apply(&config.args).unwrap();
+        config.args.push("--no-mmproj-offload".into());
         let service = crate::tests::fixture(&config);
         struct Stop(Arc<Service>);
         impl Drop for Stop {
@@ -42,6 +54,8 @@ mod tests {
         service.start().unwrap();
         crate::tests::ready(&service);
         let original = service.running_api().unwrap();
+        assert_ne!(original, format!("http://127.0.0.1:{}", config.port));
+        assert!(!service.snapshot().pending_restart);
         let new_port = free_port();
         let directory = PathBuf::from(&config.model)
             .parent()
@@ -141,6 +155,8 @@ pub struct SettingsView {
     mmproj: String,
     port: u16,
     files: Vec<String>,
+    auto_port: bool,
+    parameters: crate::parameters::Parameters,
 }
 fn scan(directory: &str) -> Result<Vec<String>, String> {
     let dir = PathBuf::from(directory);
@@ -165,6 +181,7 @@ impl Service {
         serde_json::from_slice(&fs::read(self.dir.join("config.json")).map_err(|e| e.to_string())?)
             .map_err(|e| format!("配置文件格式错误：{e}"))
     }
+    #[cfg(test)]
     fn save_model_settings(
         &self,
         directory: String,
@@ -172,7 +189,25 @@ impl Service {
         mmproj: String,
         port: u16,
     ) -> Result<(), String> {
+        self.save_full_settings(directory, model, mmproj, port, None, None)
+    }
+    fn save_full_settings(
+        &self,
+        directory: String,
+        model: String,
+        mmproj: String,
+        port: u16,
+        auto_port: Option<bool>,
+        parameters: Option<crate::parameters::Parameters>,
+    ) -> Result<(), String> {
         let _op = self.operation.lock().unwrap();
+        let mut config = self.raw_config()?;
+        if let Some(auto) = auto_port {
+            config.auto_port = auto;
+        }
+        if let Some(p) = parameters {
+            config.args = p.apply(&config.args)?;
+        }
         if port == 0 {
             return Err("端口必须为 1–65535".into());
         }
@@ -198,7 +233,7 @@ impl Service {
             .running_config
             .as_ref()
             .map(|c| c.port);
-        if own_port != Some(port) {
+        if !config.auto_port && own_port != Some(port) {
             let _probe = TcpListener::bind(SocketAddr::from(([127, 0, 0, 1], port)))
                 .map_err(|_| format!("端口 {port} 已被占用"))?;
         }
@@ -242,6 +277,8 @@ pub fn read_settings(s: tauri::State<Arc<Service>>) -> Result<SettingsView, Stri
         mmproj: c.mmproj,
         port: c.port,
         files,
+        auto_port: c.auto_port,
+        parameters: crate::parameters::Parameters::read(&c.args),
     })
 }
 #[tauri::command]
@@ -255,10 +292,12 @@ pub async fn save_settings(
     model: String,
     mmproj: String,
     port: u16,
+    auto_port: Option<bool>,
+    parameters: Option<crate::parameters::Parameters>,
 ) -> Result<(), String> {
     let s = s.inner().clone();
     tauri::async_runtime::spawn_blocking(move || {
-        s.save_model_settings(directory, model, mmproj, port)
+        s.save_full_settings(directory, model, mmproj, port, auto_port, parameters)
     })
     .await
     .map_err(|e| e.to_string())?

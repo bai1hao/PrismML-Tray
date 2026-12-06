@@ -1,6 +1,6 @@
 # GitHub 发布与完整开发包
 
-当前版本 0.3.0。此目录是独立的 Tauri 2 / React / Rust 托盘项目；仓库地址为 https://github.com/bai1hao/PrismML-Tray 。
+当前版本 0.4.0。此目录是独立的 Tauri 2 / React / Rust 托盘项目；仓库地址为 https://github.com/bai1hao/PrismML-Tray 。
 
 ## 与官方项目的关系
 
@@ -20,7 +20,7 @@ git remote add prismml https://github.com/PrismML-Eng/llama.cpp.git
 
 单独上传到 GitHub Releases：
 
-- `PrismML-Tray_0.3.0_windows-x64-portable.zip`：面向用户的免安装完整软件包，包含 EXE、engine、使用说明和第三方声明。`scripts/package-portable.ps1` 可重新生成。`dev-full.zip` 是可选开发资料，不是普通用户的主要下载项。
+- `PrismML-Tray_0.4.0_windows-x64-portable.zip`：面向用户的免安装完整软件包，包含 EXE、engine、使用说明和第三方声明。`scripts/package-portable.ps1` 可重新生成。`dev-full.zip` 是可选开发资料，不是普通用户的主要下载项。
 - 完整安装包、相应校验文件（如选择发布安装版）。
 
 发布时保留 THIRD_PARTY_NOTICES.md 和 licenses 中的组件声明。托盘源码目前没有另行添加开源许可；公开可见不代表整个包均受同一开源许可证授权。已知本机曾出现 NSIS 辅助组件杀毒告警，不要通过关闭安全软件、白名单或恢复隔离来掩盖问题；保留构建与验收限制说明。

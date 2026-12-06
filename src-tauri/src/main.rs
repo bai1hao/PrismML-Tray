@@ -20,6 +20,7 @@ use windows_sys::Win32::{
     Foundation::{CloseHandle, HANDLE},
     System::JobObjects::*,
 };
+mod parameters;
 mod process;
 mod settings;
 use process::Process as Child;
@@ -32,12 +33,41 @@ struct Config {
     mmproj: String,
     args: Vec<String>,
     port: u16,
+    #[serde(default = "enabled")]
+    auto_port: bool,
     load_timeout_seconds: u64,
 }
 impl Default for Config {
     fn default() -> Self {
-        Self{executable:r"engine\llama-server.exe".into(),working_directory:r"engine".into(),model:r"D:\AI\Models\local\Ternary-Bonsai-2.5-27B-GGUF\Ternary-Bonsai-2.5-27B-PTQ1_0-mtp.gguf".into(),mmproj:r"D:\AI\Models\local\Ternary-Bonsai-2.5-27B-GGUF\Ternary-Bonsai-2.5-27B-mmproj-BF16.gguf".into(),args:["-ngl","99","-fa","on","-c","32768","-np","1","--temp","1.0","--top-p","0.95","--top-k","20","--min-p","0","--jinja","--spec-type","draft-mtp","--spec-draft-n-max","3","--spec-draft-p-min","0.1"].iter().map(|s|s.to_string()).collect(),port:8080,load_timeout_seconds:600}
+        Self{executable:r"engine\llama-server.exe".into(),working_directory:r"engine".into(),model:r"D:\AI\Models\local\Ternary-Bonsai-2.5-27B-GGUF\Ternary-Bonsai-2.5-27B-PTQ1_0-mtp.gguf".into(),mmproj:r"D:\AI\Models\local\Ternary-Bonsai-2.5-27B-GGUF\Ternary-Bonsai-2.5-27B-mmproj-BF16.gguf".into(),args:["-ngl","99","-fa","on","-c","32768","-np","1","--temp","1.0","--top-p","0.95","--top-k","20","--min-p","0","--jinja","--spec-type","draft-mtp","--spec-draft-n-max","3","--spec-draft-p-min","0.1"].iter().map(|s|s.to_string()).collect(),port:8080,auto_port:true,load_timeout_seconds:600}
     }
+}
+fn enabled() -> bool {
+    true
+}
+fn available_port(start: u16, automatic: bool) -> Result<u16, String> {
+    if start == 0 {
+        return Err("端口必须为 1–65535".into());
+    }
+    for port in start..=if automatic {
+        start.saturating_add(99)
+    } else {
+        start
+    } {
+        match TcpListener::bind(SocketAddr::from(([127, 0, 0, 1], port))) {
+            Ok(listener) => {
+                drop(listener);
+                return Ok(port);
+            }
+            Err(error) if error.kind() == std::io::ErrorKind::AddrInUse => {}
+            Err(error) => return Err(format!("无法使用端口 {port}：{error}")),
+        }
+    }
+    Err(if automatic {
+        format!("从 {start} 开始的 100 个候选端口均不可用")
+    } else {
+        format!("端口 {start} 已被占用，请修改端口或启用自动寻找")
+    })
 }
 struct Job(HANDLE);
 fn application_dir() -> Result<PathBuf, String> {
@@ -151,6 +181,7 @@ struct Snapshot {
     pending_restart: bool,
 }
 struct Inner {
+    launch_requested_port: Option<u16>,
     running_config: Option<Config>,
     child: Option<Child>,
     job: Option<Job>,
@@ -204,7 +235,13 @@ impl Service {
                 .running_config
                 .as_ref()
                 .zip(configured.as_ref())
-                .is_some_and(|(a, b)| a != b),
+                .is_some_and(|(a, b)| {
+                    let mut requested = b.clone();
+                    if b.auto_port && b.port == i.launch_requested_port.unwrap_or(a.port) {
+                        requested.port = a.port;
+                    }
+                    a != &requested
+                }),
         }
     }
     fn start(&self) -> Result<(), String> {
@@ -216,7 +253,7 @@ impl Service {
             return Err("服务已启动，请勿重复启动".into());
         }
         let result = (|| {
-            let c = self.config()?;
+            let mut c = self.config()?;
             for (label, path) in [
                 ("推理引擎", &c.executable),
                 ("语言模型", &c.model),
@@ -236,10 +273,11 @@ impl Service {
             }) {
                 return Err("请通过配置的路径和 port 字段设置模型与端口".into());
             }
-            let addr = SocketAddr::from(([127, 0, 0, 1], c.port));
-            let probe = TcpListener::bind(addr)
-                .map_err(|_| format!("端口 {} 已被占用，请先停止占用程序", c.port))?;
-            drop(probe);
+            let requested = c.port;
+            c.port = available_port(c.port, c.auto_port)?;
+            if c.port != requested {
+                self.log(&format!("port {requested} occupied; selected {}", c.port));
+            }
             let log = self.dir.join("server.log");
             if fs::metadata(&log)
                 .map(|m| m.len() > 10 * 1024 * 1024)
@@ -278,6 +316,7 @@ impl Service {
             let mut i = self.inner.lock().unwrap();
             i.child = Some(child);
             i.running_config = Some(c.clone());
+            i.launch_requested_port = Some(requested);
             i.job = Some(job);
             i.status = "loading".into();
             i.error = None;
@@ -368,6 +407,11 @@ impl Service {
             (i.generation, i.child.is_some())
         };
         if !active {
+            return;
+        }
+        // Let the engine bind before probing; a premature failed connect can
+        // consume the selected port from Windows' dynamic client-port range.
+        if self.inner.lock().unwrap().since.elapsed() < Duration::from_secs(1) {
             return;
         }
         let Some(c) = config else { return };
@@ -530,6 +574,16 @@ fn show_at(app: &tauri::AppHandle, point: Option<tauri::PhysicalPosition<f64>>) 
 mod tests {
     use super::*;
     #[test]
+    fn automatic_port_skips_occupied_without_taking_it() {
+        let busy = TcpListener::bind("127.0.0.1:0").unwrap();
+        let port = busy.local_addr().unwrap().port();
+        assert!(available_port(port, false).is_err());
+        let next = available_port(port, true).unwrap();
+        assert!(next > port && next <= port.saturating_add(99));
+        assert!(std::net::TcpStream::connect(("127.0.0.1", port)).is_ok());
+        assert!(available_port(0, true).is_err());
+    }
+    #[test]
     fn bundled_engine_paths_follow_application_directory() {
         let config = Config::default();
         let resolved = config
@@ -580,6 +634,7 @@ mod tests {
                 generation: 0,
                 gpu: vec![],
                 running_config: None,
+                launch_requested_port: None,
             }),
             operation: Mutex::new(()),
             dir,
@@ -604,6 +659,7 @@ mod tests {
         let port = TcpListener::bind("127.0.0.1:0").unwrap();
         let mut c = Config::default();
         c.port = port.local_addr().unwrap().port();
+        c.auto_port = false;
         let s = fixture(&c);
         assert!(s.start().unwrap_err().contains("已被占用"));
         s.stop().unwrap();
@@ -787,6 +843,7 @@ fn main() {
                     generation: 0,
                     gpu: vec![],
                     running_config: None,
+                    launch_requested_port: None,
                 }),
                 operation: Mutex::new(()),
                 dir,

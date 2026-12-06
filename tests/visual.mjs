@@ -37,6 +37,13 @@ try{
  await writeFile(new URL('settings-dark.png',output),Buffer.from((await send('Page.captureScreenshot',{format:'png'})).data,'base64'));
  await evaluate(`document.querySelector('[aria-label="切换浅色主题"]').click()`);await new Promise(r=>setTimeout(r,100));
  await writeFile(new URL('settings.png',output),Buffer.from((await send('Page.captureScreenshot',{format:'png'})).data,'base64'));
+ await evaluate(`document.querySelectorAll('.settings-tabs button')[1].click()`);await new Promise(r=>setTimeout(r,100));
+ if(await evaluate(`document.querySelector('.save-settings').getBoundingClientRect().bottom`)>440)throw Error('Compute settings overflow');
+ await evaluate(`{const input=document.querySelector('#context');Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(input,'65536');input.dispatchEvent(new Event('input',{bubbles:true}));}`);await new Promise(r=>setTimeout(r,80));
+ await writeFile(new URL('parameters.png',output),Buffer.from((await send('Page.captureScreenshot',{format:'png'})).data,'base64'));
+ await evaluate(`document.querySelectorAll('.settings-tabs button')[2].click()`);await new Promise(r=>setTimeout(r,80));
+ await writeFile(new URL('sampling.png',output),Buffer.from((await send('Page.captureScreenshot',{format:'png'})).data,'base64'));
+ await evaluate(`document.querySelectorAll('.settings-tabs button')[0].click()`);await new Promise(r=>setTimeout(r,80));
  const changePort=async port=>{await evaluate(`{const input=document.querySelector('#port');Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(input,'${port}');input.dispatchEvent(new Event('input',{bubbles:true}));}`);await new Promise(r=>setTimeout(r,60));};
  await changePort(0);await evaluate(`document.querySelector('.save-settings').click()`);await new Promise(r=>setTimeout(r,100));
  if(!await evaluate(`document.querySelector('.form-error').textContent.includes('65535')`))throw Error('Port validation failed');

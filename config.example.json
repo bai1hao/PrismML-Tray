@@ -29,5 +29,6 @@
     "0.1"
   ],
   "port": 8080,
-  "load_timeout_seconds": 600
+  "load_timeout_seconds": 600,
+  "auto_port": true
 }
