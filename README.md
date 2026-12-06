@@ -8,6 +8,8 @@ Windows 11 本地 PrismML 服务托盘工具。默认白色主题，可切换石
 
 本项目是独立开发的第三方 Windows 托盘控制工具，推理功能由 PrismML 的定制版 llama.cpp 提供。项目不代表 PrismML 官方，也不修改模型权重。
 
+**0.4.1 修复：参数保存后恢复旧值的问题。使用 0.4.0 的用户请升级后重新保存一次参数。**
+
 ## PrismML 官方项目
 
 - [PrismML 定制推理引擎：PrismML-Eng/llama.cpp](https://github.com/PrismML-Eng/llama.cpp)
@@ -27,8 +29,8 @@ Windows 11 本地 PrismML 服务托盘工具。默认白色主题，可切换石
 | 交付内容 | 用途 |
 | --- | --- |
 | 本地构建安装包 | 可自行构建；当前公开版本优先提供便携完整包 |
-| `PrismML-Tray_0.4.0_windows-x64-portable.zip` | 面向普通用户：EXE、engine、中文使用说明与第三方声明，解压即可运行 |
-| `PrismML-Tray_0.4.0_dev-full.zip` | 完整托盘源码、29 个引擎 EXE/DLL、构建锁文件、中文文档及第三方声明 |
+| `PrismML-Tray_0.4.1_windows-x64-portable.zip` | 面向普通用户：EXE、engine、中文使用说明与第三方声明，解压即可运行 |
+| `PrismML-Tray_0.4.1_dev-full.zip` | 完整托盘源码、29 个引擎 EXE/DLL、构建锁文件、中文文档及第三方声明 |
 
 完整开发包解压后已有 `src-tauri/engine`，无需自行寻找这些运行库。开发包不包含 GGUF 模型、NVIDIA 驱动、Node.js、Rust、C++ 工具链和 npm/Cargo 依赖缓存；首次安装开发依赖需要联网。模型请从上方官方链接获取，启动后通过“模型与端口”选择实际位置。
 
@@ -97,7 +99,7 @@ node tests/visual.mjs
 powershell -ExecutionPolicy Bypass -File scripts/package-dev.ps1
 ```
 
-脚本按明确的文件清单打包源码和 `src-tauri/engine`，排除模型、依赖缓存、安装包、日志、个人交接文件及本机验收记录；输出到 `release/PrismML-Tray_0.4.0_dev-full.zip`。包内包含文件级 SHA256 清单，打包后会逐项读取压缩内容校验哈希。
+脚本按明确的文件清单打包源码和 `src-tauri/engine`，排除模型、依赖缓存、安装包、日志、个人交接文件及本机验收记录；输出到 `release/PrismML-Tray_0.4.1_dev-full.zip`。包内包含文件级 SHA256 清单，打包后会逐项读取压缩内容校验哈希。
 
 ## 第三方声明与发布
 

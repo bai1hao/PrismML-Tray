@@ -1,5 +1,5 @@
 use super::*;
-#[derive(Serialize, Deserialize, Clone)]
+#[derive(Serialize, Deserialize, Clone, PartialEq)]
 pub struct Parameters {
     pub context: u32,
     pub gpu_layers: u32,

@@ -1,4 +1,4 @@
-PrismML Tray 0.4.0 · Windows x64 便携完整包
+PrismML Tray 0.4.1 · Windows x64 便携完整包
 
 这是给普通用户直接运行的软件包，无需安装 Node.js、Rust 或编译代码。
 

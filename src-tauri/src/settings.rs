@@ -29,6 +29,55 @@ mod tests {
             .port()
     }
     #[test]
+    fn full_save_persists_tuning_and_auto_port_to_disk() {
+        let (service, dir, model, mmproj) = fixture();
+        let mut original = service.raw_config().unwrap();
+        original.args.extend(["--threads".into(), "8".into()]);
+        fs::write(
+            service.dir.join("config.json"),
+            serde_json::to_vec(&original).unwrap(),
+        )
+        .unwrap();
+        let mut p = crate::parameters::Parameters::read(&original.args);
+        p.context = 65536;
+        p.temperature = 0.7;
+        p.top_p = 0.8;
+        p.gpu_layers = 45;
+        p.flash = false;
+        p.jinja = false;
+        p.draft_max = 5;
+        p.draft_min = 0.2;
+        service
+            .save_full_settings(dir, model, mmproj, free_port(), Some(true), Some(p.clone()))
+            .unwrap();
+        let saved: Config =
+            serde_json::from_slice(&fs::read(service.dir.join("config.json")).unwrap()).unwrap();
+        assert!(saved.auto_port);
+        assert!(crate::parameters::Parameters::read(&saved.args) == p);
+        assert_eq!(saved.executable, original.executable);
+        assert!(saved.args.windows(2).any(|w| w == ["--threads", "8"]));
+        // A second edit and fresh disk read must not restore the previous value.
+        p.context = 49152;
+        let directory = PathBuf::from(&saved.model)
+            .parent()
+            .unwrap()
+            .to_string_lossy()
+            .into_owned();
+        service
+            .save_full_settings(
+                directory,
+                saved.model,
+                saved.mmproj,
+                saved.port,
+                Some(false),
+                Some(p.clone()),
+            )
+            .unwrap();
+        let reopened = service.raw_config().unwrap();
+        assert!(!reopened.auto_port);
+        assert!(crate::parameters::Parameters::read(&reopened.args) == p);
+    }
+    #[test]
     #[ignore = "loads the real MTP model and verifies a live port change"]
     fn real_model_port_change() {
         let mut config = Config::default();
@@ -237,7 +286,6 @@ impl Service {
             let _probe = TcpListener::bind(SocketAddr::from(([127, 0, 0, 1], port)))
                 .map_err(|_| format!("端口 {port} 已被占用"))?;
         }
-        let mut config = self.raw_config()?;
         config.model = model;
         config.mmproj = mmproj;
         config.port = port;
@@ -248,6 +296,9 @@ impl Service {
         )
         .map_err(|e| e.to_string())?;
         fs::rename(temp, self.dir.join("config.json")).map_err(|e| e.to_string())?;
+        if self.raw_config()? != config {
+            return Err("配置写入后校验失败，请重试".into());
+        }
         self.log("model directory / port settings saved");
         Ok(())
     }
