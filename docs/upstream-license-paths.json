@@ -1,0 +1,98 @@
+[
+  {
+    "path": "LICENSE",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "e7dca554bcb802f98408383a864404e3aa4eacca",
+    "size": 1078,
+    "url": "https://api.github.com/repos/PrismML-Eng/llama.cpp/git/blobs/e7dca554bcb802f98408383a864404e3aa4eacca"
+  },
+  {
+    "path": "cmake/license.cmake",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "de066603ba5e99d0ae4633647e69ef435f6824fd",
+    "size": 1445,
+    "url": "https://api.github.com/repos/PrismML-Eng/llama.cpp/git/blobs/de066603ba5e99d0ae4633647e69ef435f6824fd"
+  },
+  {
+    "path": "ggml/src/ggml-sycl/ternsycl/LICENSE.md",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "37e99b93421a8830607d76c2bc92fd3b257f749b",
+    "size": 1521,
+    "url": "https://api.github.com/repos/PrismML-Eng/llama.cpp/git/blobs/37e99b93421a8830607d76c2bc92fd3b257f749b"
+  },
+  {
+    "path": "ggml/src/ggml-sycl/ternsycl/NOTICE",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "44128779c2e6811b4885c9ca5700ed7a5b899f83",
+    "size": 368,
+    "url": "https://api.github.com/repos/PrismML-Eng/llama.cpp/git/blobs/44128779c2e6811b4885c9ca5700ed7a5b899f83"
+  },
+  {
+    "path": "gguf-py/LICENSE",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "76f67efdc6470081b512a8db5bf2b1d4962d9c3c",
+    "size": 1072,
+    "url": "https://api.github.com/repos/PrismML-Eng/llama.cpp/git/blobs/76f67efdc6470081b512a8db5bf2b1d4962d9c3c"
+  },
+  {
+    "path": "licenses/LICENSE-jsonhpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "b5a10275c1cdff6d2d1b4d84f51922d42499dec5",
+    "size": 1075,
+    "url": "https://api.github.com/repos/PrismML-Eng/llama.cpp/git/blobs/b5a10275c1cdff6d2d1b4d84f51922d42499dec5"
+  },
+  {
+    "path": "tools/ui/src/lib/vendors/big-integer/LICENSE",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "3ce22da38ff6f4c76047a72094eb431619df2b72",
+    "size": 1234,
+    "url": "https://api.github.com/repos/PrismML-Eng/llama.cpp/git/blobs/3ce22da38ff6f4c76047a72094eb431619df2b72"
+  },
+  {
+    "path": "tools/ui/src/lib/vendors/nerdamer-prime/LICENSE",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "1a62b421bd34fcdfad484de50d955e3065230787",
+    "size": 1073,
+    "url": "https://api.github.com/repos/PrismML-Eng/llama.cpp/git/blobs/1a62b421bd34fcdfad484de50d955e3065230787"
+  },
+  {
+    "path": "vendor/cpp-httplib/LICENSE",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "3e5ed359a2bb16f52c383745c25f14bb7a81c9e4",
+    "size": 1075,
+    "url": "https://api.github.com/repos/PrismML-Eng/llama.cpp/git/blobs/3e5ed359a2bb16f52c383745c25f14bb7a81c9e4"
+  },
+  {
+    "path": "vendor/hash/rotate-bits/LICENSE.md",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "4a07c57f26755bfe13453ad4a23f8ebb8b3d3d92",
+    "size": 1088,
+    "url": "https://api.github.com/repos/PrismML-Eng/llama.cpp/git/blobs/4a07c57f26755bfe13453ad4a23f8ebb8b3d3d92"
+  },
+  {
+    "path": "vendor/hash/sha256/LICENSE",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "950b19483ab03709fc810c59a76c24666b99dab2",
+    "size": 41,
+    "url": "https://api.github.com/repos/PrismML-Eng/llama.cpp/git/blobs/950b19483ab03709fc810c59a76c24666b99dab2"
+  },
+  {
+    "path": "vendor/hash/xxhash/LICENSE",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "e4c5da7234eca7baad9a46f0b144e49ccad2e500",
+    "size": 1389,
+    "url": "https://api.github.com/repos/PrismML-Eng/llama.cpp/git/blobs/e4c5da7234eca7baad9a46f0b144e49ccad2e500"
+  }
+]

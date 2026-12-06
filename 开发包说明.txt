@@ -1,0 +1,17 @@
+PrismML Tray 0.3.0 · 含运行库的完整开发包
+
+包含：托盘源码、src-tauri/engine 中的现有 PrismML 定制引擎及 DLL、锁文件、构建配置、中文 README、第三方声明、文件哈希。
+不包含：GGUF 权重、Node.js/Rust/C++ 工具链、npm/Cargo 缓存、个人聊天、运行日志、历史安装包。
+
+1. 安装开发环境：Node.js、Rust MSVC 工具链、Visual Studio C++ Build Tools、Windows SDK。最终软件使用 Windows WebView2 Runtime。
+2. 在解压目录运行 npm ci。
+3. 运行 npm run tauri dev 调试，或 npm run tauri build 构建 Windows EXE 和安装包。
+4. 首次启动后在标题栏“模型与端口”选择实际模型目录、MTP 模型和视觉模块。默认配置中的模型路径是预设示例，其他电脑需要修改。模型不在包内。
+5. 当前默认开启 MTP：--jinja --spec-type draft-mtp --spec-draft-n-max 3 --spec-draft-p-min 0.1。
+
+本包是托盘工具源码加推理引擎二进制依赖，不是推理引擎全部 C/C++ 源码。引擎源码与示例：
+https://github.com/PrismML-Eng/llama.cpp
+https://github.com/PrismML-Eng/Bonsai-demo
+模型：https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF
+
+请阅读 THIRD_PARTY_NOTICES.md 和 docs/PUBLISHING.md。PACKAGE-MANIFEST.json 包含包内文件的大小与 SHA256；外部 .sha256 校验整个 ZIP。开发包已在本机生成并做完整性检查，公开 Release 的许可核对和仓库发布由发布者继续处理。

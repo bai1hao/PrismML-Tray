@@ -1,0 +1,16 @@
+node_modules/
+dist/
+src-tauri/target/
+src-tauri/engine/
+release/
+*.log
+*.gguf
+*.zip
+.env
+.env.*
+qa/legacy-installers/
+qa/acceptance.md
+src-tauri/gen/
+CODEXA-HANDOFF.txt
+scripts/*.local.ps1
+*.partial

@@ -1,0 +1,82 @@
+[
+  {
+    "state": "stopped",
+    "status": "未启动",
+    "scrollHeight": 440,
+    "footerBottom": 439,
+    "buttons": [
+      {
+        "text": "启动服务",
+        "disabled": false
+      },
+      {
+        "text": "",
+        "disabled": true
+      }
+    ]
+  },
+  {
+    "state": "loading",
+    "status": "正在加载模型",
+    "scrollHeight": 440,
+    "footerBottom": 439,
+    "buttons": [
+      {
+        "text": "停止服务",
+        "disabled": false
+      },
+      {
+        "text": "",
+        "disabled": false
+      }
+    ]
+  },
+  {
+    "state": "running",
+    "status": "运行中",
+    "scrollHeight": 440,
+    "footerBottom": 439,
+    "buttons": [
+      {
+        "text": "停止服务",
+        "disabled": false
+      },
+      {
+        "text": "",
+        "disabled": false
+      }
+    ]
+  },
+  {
+    "state": "stopping",
+    "status": "正在停止",
+    "scrollHeight": 440,
+    "footerBottom": 439,
+    "buttons": [
+      {
+        "text": "正在停止",
+        "disabled": true
+      },
+      {
+        "text": "",
+        "disabled": true
+      }
+    ]
+  },
+  {
+    "state": "failed",
+    "status": "启动失败",
+    "scrollHeight": 440,
+    "footerBottom": 439,
+    "buttons": [
+      {
+        "text": "启动服务",
+        "disabled": false
+      },
+      {
+        "text": "",
+        "disabled": true
+      }
+    ]
+  }
+]

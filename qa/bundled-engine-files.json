@@ -1,0 +1,89 @@
+[
+  {
+    "Name": "cublas64_13.dll"
+  },
+  {
+    "Name": "cublasLt64_13.dll"
+  },
+  {
+    "Name": "cudart64_13.dll"
+  },
+  {
+    "Name": "ggml-base.dll"
+  },
+  {
+    "Name": "ggml-cpu-alderlake.dll"
+  },
+  {
+    "Name": "ggml-cpu-cannonlake.dll"
+  },
+  {
+    "Name": "ggml-cpu-cascadelake.dll"
+  },
+  {
+    "Name": "ggml-cpu-haswell.dll"
+  },
+  {
+    "Name": "ggml-cpu-icelake.dll"
+  },
+  {
+    "Name": "ggml-cpu-sandybridge.dll"
+  },
+  {
+    "Name": "ggml-cpu-skylakex.dll"
+  },
+  {
+    "Name": "ggml-cpu-sse42.dll"
+  },
+  {
+    "Name": "ggml-cpu-ssse3.dll"
+  },
+  {
+    "Name": "ggml-cpu-x64.dll"
+  },
+  {
+    "Name": "ggml-cuda.dll"
+  },
+  {
+    "Name": "ggml-rpc.dll"
+  },
+  {
+    "Name": "ggml.dll"
+  },
+  {
+    "Name": "llama-batched-bench-impl.dll"
+  },
+  {
+    "Name": "llama-bench-impl.dll"
+  },
+  {
+    "Name": "llama-cli-impl.dll"
+  },
+  {
+    "Name": "llama-common.dll"
+  },
+  {
+    "Name": "llama-completion-impl.dll"
+  },
+  {
+    "Name": "llama-fit-params-impl.dll"
+  },
+  {
+    "Name": "llama-perplexity-impl.dll"
+  },
+  {
+    "Name": "llama-quantize-impl.dll"
+  },
+  {
+    "Name": "llama-server-impl.dll"
+  },
+  {
+    "Name": "llama-server.exe"
+  },
+  {
+    "Name": "llama.dll"
+  },
+  {
+    "Name": "mtmd.dll"
+  }
+]

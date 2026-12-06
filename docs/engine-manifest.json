@@ -1,0 +1,185 @@
+{
+  "engine": "PrismML llama.cpp",
+  "reported_version": "0.7.0-dev",
+  "build": 12303,
+  "reported_commit": "ba8becbe8",
+  "official_repository": "https://github.com/PrismML-Eng/llama.cpp",
+  "official_demo": "https://github.com/PrismML-Eng/Bonsai-demo",
+  "platform": "Windows AMD64",
+  "files": [
+    {
+      "name": "cublas64_13.dll",
+      "bytes": 51870320,
+      "sha256": "f1d500d0cd892f5b8c6b6cdbffd82d0c55d5f5427215668e7ceb55aeeccc1b63",
+      "file_version": "6,14,11,1351"
+    },
+    {
+      "name": "cublasLt64_13.dll",
+      "bytes": 460301424,
+      "sha256": "b592cd016d7673e9cb97716a22b27c4010ee635377a3ba28f37070a9bdb76a68",
+      "file_version": "6,14,11,1351"
+    },
+    {
+      "name": "cudart64_13.dll",
+      "bytes": 551024,
+      "sha256": "b00ca6f53699120da815bf3e06e2e4285fae2f201235b883dcbb50eec51e2a2a",
+      "file_version": "6,14,11,13030"
+    },
+    {
+      "name": "ggml-base.dll",
+      "bytes": 718848,
+      "sha256": "617223e52a4feb51aca824b72a7b37c0365f2df8b2de812f17fc1c6bb36f9497",
+      "file_version": null
+    },
+    {
+      "name": "ggml-cpu-alderlake.dll",
+      "bytes": 1143296,
+      "sha256": "a525584a2ab4dccee56b5d5d9113833615d12172cbfa96c37e7c62c1a38ea433",
+      "file_version": null
+    },
+    {
+      "name": "ggml-cpu-cannonlake.dll",
+      "bytes": 1382400,
+      "sha256": "2f2ffc7116faa5e5c5e8188e6f6b4285e753814646aac146bcd14fd7e9a48850",
+      "file_version": null
+    },
+    {
+      "name": "ggml-cpu-cascadelake.dll",
+      "bytes": 1389056,
+      "sha256": "0a106341892e6a41a0e940244e571aaed15b0d5dd7c02c47780bd939fa0db63b",
+      "file_version": null
+    },
+    {
+      "name": "ggml-cpu-haswell.dll",
+      "bytes": 1145856,
+      "sha256": "a82b2da3391e3548fd3f18115e458098a3a99e00e8a287ac05e8647a91021178",
+      "file_version": null
+    },
+    {
+      "name": "ggml-cpu-icelake.dll",
+      "bytes": 1389056,
+      "sha256": "de6a277986ec930524d3ffbee338f902e234e9a7d6105bcbe3be21c70526ac0f",
+      "file_version": null
+    },
+    {
+      "name": "ggml-cpu-sandybridge.dll",
+      "bytes": 1115136,
+      "sha256": "6ef287e8860d8430016959fdb809c2c713afaa3b307cf6f39b6bd2280acf4239",
+      "file_version": null
+    },
+    {
+      "name": "ggml-cpu-skylakex.dll",
+      "bytes": 1382400,
+      "sha256": "a3ca08576b3a51e5c56abec88c73f966958285e9fd92b45a0b336dab701a38c6",
+      "file_version": null
+    },
+    {
+      "name": "ggml-cpu-sse42.dll",
+      "bytes": 880128,
+      "sha256": "17ecaaa10031638078e14f96a4e59d3fcf36168f90573d692549723494664716",
+      "file_version": null
+    },
+    {
+      "name": "ggml-cpu-ssse3.dll",
+      "bytes": 898048,
+      "sha256": "11eac9c7f0229a0feafa85dbacf6a58e98c6f9eb1ddd16598a5ab5cd2e68dd3a",
+      "file_version": null
+    },
+    {
+      "name": "ggml-cpu-x64.dll",
+      "bytes": 881664,
+      "sha256": "e29da70aba65b49a8b9110c6391cd369f25f9724c6d7425ab12656196a7c8265",
+      "file_version": null
+    },
+    {
+      "name": "ggml-cuda.dll",
+      "bytes": 226528768,
+      "sha256": "bc6b31d699e502f404803c1e8efa5e94745985bbe0524fc5d5ff8cc95c9d2828",
+      "file_version": null
+    },
+    {
+      "name": "ggml-rpc.dll",
+      "bytes": 203264,
+      "sha256": "5834465a8203424588da5ce7474305b37c5eb27f1f0c48cf7f78fbb2c831687d",
+      "file_version": null
+    },
+    {
+      "name": "ggml.dll",
+      "bytes": 60416,
+      "sha256": "b4bd1f5ee049830c888acc37daa6fa181ef9beac0a229323680bb2bc4b4f2669",
+      "file_version": null
+    },
+    {
+      "name": "llama-batched-bench-impl.dll",
+      "bytes": 131072,
+      "sha256": "b789990c9f6d049f9fc0d9b3ef00b9248a9477865cab0c75281f5f889dc198fc",
+      "file_version": null
+    },
+    {
+      "name": "llama-bench-impl.dll",
+      "bytes": 909312,
+      "sha256": "751acbd7ace7f66311d37011d614837968a674b6fdde3c51bff443f86ebbe346",
+      "file_version": null
+    },
+    {
+      "name": "llama-cli-impl.dll",
+      "bytes": 2033152,
+      "sha256": "5114433deb80b9f5200ba1f179fa6160d159354d8abbad1d207b5e74d0efe72b",
+      "file_version": null
+    },
+    {
+      "name": "llama-common.dll",
+      "bytes": 10541056,
+      "sha256": "45b0a64dd9380110b97274f90f1481df72e57c54f1af334e86cdcdcc1b178ae7",
+      "file_version": null
+    },
+    {
+      "name": "llama-completion-impl.dll",
+      "bytes": 333312,
+      "sha256": "6df11a40902f5c13cc1c9a7b8e01fd8e4b6e26d9ec703cd43afb402eb6f08f9b",
+      "file_version": null
+    },
+    {
+      "name": "llama-fit-params-impl.dll",
+      "bytes": 107008,
+      "sha256": "3604d46cf28c3453bc59063e32660ac72b139b2382805e4fc61872dfc8e814d2",
+      "file_version": null
+    },
+    {
+      "name": "llama-perplexity-impl.dll",
+      "bytes": 346112,
+      "sha256": "c63cf494963d7c93b2961e31b0a35d7b6ecb0e8b2853dc642607d400ef48a70f",
+      "file_version": null
+    },
+    {
+      "name": "llama-quantize-impl.dll",
+      "bytes": 332288,
+      "sha256": "803ffe906ddfe9298d0b2017e2237fe0c6b8956aa07fe3345f2310cbdb4502ab",
+      "file_version": null
+    },
+    {
+      "name": "llama-server-impl.dll",
+      "bytes": 8279040,
+      "sha256": "6487947aa993bfa2865f2088345b5529b09c62efb8e93e9ccb7335da6ca4040c",
+      "file_version": null
+    },
+    {
+      "name": "llama-server.exe",
+      "bytes": 10752,
+      "sha256": "821120fd5b265116d1bd09195892c0fe93122210253d16cc5b8ec57b43454c03",
+      "file_version": null
+    },
+    {
+      "name": "llama.dll",
+      "bytes": 3181568,
+      "sha256": "802d5f39560466faef691ad9ec679a80b77a964c48724f2016c29e265646a2a8",
+      "file_version": null
+    },
+    {
+      "name": "mtmd.dll",
+      "bytes": 2592256,
+      "sha256": "21de5fc48918cfd667d4a73c4c585344215e90582c193489f3a78aa290005975",
+      "file_version": null
+    }
+  ]
+}
